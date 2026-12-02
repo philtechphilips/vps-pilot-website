@@ -537,6 +537,24 @@ export function GitHub() {
       </Ol>
       <P>The app asks for read-only access to code and metadata: enough to list repositories, clone them and receive push events.</P>
 
+      <H2>Organizations</H2>
+      <P>
+        One app covers your personal account and any number of organizations. In <strong>Settings → GitHub</strong>, choose{" "}
+        <strong>Add account or repos</strong> and pick the organization on GitHub. If you aren&apos;t an owner of it, GitHub sends the request to
+        one; once they approve, the organization is listed under <strong>On GitHub, not added yet</strong>. Choose <strong>Add</strong>.
+      </P>
+      <P>
+        The app is public so that organizations can install it, which means anyone could install it on their own account. That adds nothing:
+        only the account that owns the app, and accounts you add from the dashboard, are used.
+      </P>
+      <Callout type="note" title="GitHub only offers one account">
+        <p>
+          Apps created before VPSPilot supported organizations are private, and GitHub installs a private app only on its owner. Open the
+          app&apos;s settings on GitHub, go to <strong>Advanced</strong> and choose <strong>Make public</strong>, once. Its credentials and the
+          repositories it can read don&apos;t change.
+        </p>
+      </Callout>
+
       <H2>Deploy on push</H2>
       <P>
         GitHub sends push events to <C>/api/v1/github/webhook</C>. VPSPilot checks the signature and deploys every app linked to that
