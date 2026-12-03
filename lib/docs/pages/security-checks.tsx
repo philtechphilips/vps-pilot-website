@@ -79,7 +79,7 @@ export function SecurityChecks() {
         <li>a recovery code used to sign in;</li>
         <li>a password changed or reset;</li>
         <li>an account locked after repeated wrong passwords;</li>
-        <li>an authenticator app set up;</li>
+        <li>an authenticator app set up or replaced;</li>
         <li>a role changed or an admin added, from the dashboard or the server&apos;s command line.</li>
       </Ul>
     </>

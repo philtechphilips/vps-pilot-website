@@ -550,7 +550,9 @@ sudo -u vpspilot python3 -m vpspilot_agent status --config /etc/vpspilot/agent.j
 
       <H2>Locked out</H2>
       <P>
-        After 5 wrong passwords the account is locked for 15 minutes. If you lost your authenticator, sign in with a recovery code. If you
+        After 5 wrong passwords the account is locked for 15 minutes. If you lost your authenticator, sign in with a recovery code, then
+        move it to your new phone under <strong>Settings → Security → Replace Authenticator App</strong> (it asks for your password, and
+        your old app keeps working until the new one is confirmed). If you
         have neither, someone with root on the control plane&apos;s server can create a new admin with <C>sudo vpspilot admin EMAIL</C> (or{" "}
         <C>uv run poe createadmin</C> on a manual install).
       </P>
