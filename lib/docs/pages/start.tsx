@@ -471,7 +471,7 @@ export function FirstDeploy() {
         </Step>
         <Step title="Review the build">
           <P>
-            With a <C>Dockerfile</C> in the repository, VPSPilot builds it. Without one, it detects Node.js, Bun, Python, Go, Rust or a static
+            With a <C>Dockerfile</C> in the repository, VPSPilot builds it. Without one, it detects Node.js, Bun, Python, Laravel, Go, Rust or a static
             site and writes a Dockerfile for you. Override the build or start command if detection guesses wrong.
           </P>
         </Step>

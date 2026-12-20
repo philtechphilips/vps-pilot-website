@@ -181,6 +181,24 @@ export function Applications() {
       </Ul>
       <P>Needs agent 1.1.4 or later.</P>
 
+      <H2 id="workers">Workers</H2>
+      <P>
+        Long-running processes that run beside a Docker app: queue workers, a scheduler, a websocket server. Add them in the app&apos;s{" "}
+        <strong>Workers</strong> section, each with a name and a command. Every deploy runs each one in its own container from the new
+        image, with the app&apos;s variables and data folder, after the app itself passes its health check:
+      </P>
+      <Ul>
+        <li>The previous workers get 30 seconds to finish their current job (they receive SIGTERM, which Laravel&apos;s queue worker handles), then stop.</li>
+        <li>Docker restarts a worker that stops. One that exits straight away shows its output in the deploy log.</li>
+        <li>
+          Their output is in <strong>Runtime Logs</strong>, under the worker&apos;s name. Rollbacks run them with the older version too.
+        </li>
+        <li>Preview deployments don&apos;t start workers, so a preview never takes jobs from the app&apos;s queue.</li>
+      </Ul>
+      <P>
+        Compose apps define their workers as services instead. Workers need the Docker runtime and agent 1.1.10 or later.
+      </P>
+
       <H2 id="previews">Preview deployments</H2>
       <P>
         With a <strong>preview domain</strong> set (GitHub-linked apps), every pull request from the repository gets its own copy of the app,
@@ -239,6 +257,9 @@ export function Builds() {
 
       <H2>Detection order</H2>
       <Ol>
+        <li>
+          <C>composer.json</C> with <C>artisan</C>: Laravel. Other PHP projects need a Dockerfile.
+        </li>
         <li>
           <C>package.json</C>: Node.js, or Bun when it is the package manager.
         </li>
@@ -308,6 +329,55 @@ export function Builds() {
           ],
         ]}
       />
+
+      <H2 id="laravel">Laravel</H2>
+      <P>
+        Laravel apps run on <A href="https://frankenphp.dev">FrankenPHP</A>, PHP&apos;s modern application server, in the Docker runtime (not
+        systemd). Agent 1.1.10 or later.
+      </P>
+      <Table
+        head={["Concern", "How it's decided"]}
+        rows={[
+          ["PHP", <>The newest version <C key="a">composer.json</C>&apos;s <C key="b">php</C> allows up to 8.4 (8.2 to 8.6 are available).</>],
+          [
+            "Extensions",
+            <>
+              Laravel&apos;s usual ones (MySQL, PostgreSQL, Redis, intl, gd, zip, bcmath, pcntl, opcache), plus every <C key="a">ext-*</C> in{" "}
+              <C key="b">composer.json</C>.
+            </>,
+          ],
+          ["Dependencies", <><C key="a">composer install --no-dev</C>, with an optimized autoloader.</>],
+          ["Assets", <>With a <C key="a">build</C> script in <C key="b">package.json</C>, Vite builds them with Node and they are copied into <C key="c">public/</C>. The build command overrides it.</>],
+          [
+            "Start",
+            <>
+              <C key="a">php artisan optimize</C>, then FrankenPHP serves <C key="b">public/</C> on <C key="c">$PORT</C>, as <C key="d">www-data</C>. Set a
+              start command for Octane.
+            </>,
+          ],
+          ["Logs", <><C key="a">LOG_CHANNEL=stderr</C>, so Laravel&apos;s logs show in Runtime Logs and count for error alerts. Your variables win.</>],
+        ]}
+      />
+      <P>After the first deploy, the app&apos;s Workers section offers what most Laravel apps need, one click each:</P>
+      <Ul>
+        <li>
+          a <strong>queue worker</strong>: <C>php artisan queue:work --sleep=3 --tries=3 --max-time=3600</C>;
+        </li>
+        <li>
+          the <strong>scheduler</strong>: <C>php artisan schedule:work</C>, instead of a cron entry calling <C>schedule:run</C> every minute;
+        </li>
+        <li>
+          migrations before each release: <C>php artisan migrate --force</C> as the <A href="/docs/deployments/applications#release-command">release command</A>.
+        </li>
+      </Ul>
+      <Callout type="tip" title="Before the first deploy">
+        <p>
+          Add <C>APP_KEY</C> as a secret variable (<C>php artisan key:generate --show</C> prints one), with <C>APP_URL</C> and your database
+          variables. Behind your domain&apos;s HTTPS, Laravel needs to trust the proxy to build <C>https://</C> links: in{" "}
+          <C>bootstrap/app.php</C>, inside <C>withMiddleware()</C>, add <C>$middleware-&gt;trustProxies(at: &apos;*&apos;);</C>. The deploy
+          log points out both when they are missing. Set the data folder to <C>/app/storage/app</C> to keep uploads across deploys.
+        </p>
+      </Callout>
 
       <H2>Go, Rust and static sites</H2>
       <Ul>
