@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { Logotype } from "@/components/logo";
+import { LogoMark, Logotype } from "@/components/logo";
 
 export default function NotFound() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center px-4 py-24 text-center">
-      <Logotype className="text-[26px]" />
+      <div className="flex items-center gap-3">
+        <LogoMark size={34} />
+        <Logotype className="text-[26px]" />
+      </div>
       <div className="mt-8 flex items-center gap-4">
         <span className="text-2xl font-medium">404</span>
         <span className="h-10 w-px bg-line-strong" />

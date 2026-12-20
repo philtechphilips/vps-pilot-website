@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DocsSearch } from "@/components/docs/search";
 import { DocsMobileNav, DocsSidebar } from "@/components/docs/sidebar";
 import { Icon } from "@/components/icons";
-import { Logotype } from "@/components/logo";
+import { LogoMark, Logotype } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { PROJECT_URL } from "@/lib/site";
 
@@ -18,6 +18,7 @@ export default function DocsLayout({ children }: LayoutProps<"/docs">) {
         <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-3 px-3 sm:px-4">
           <DocsMobileNav />
           <Link href="/docs" className="flex shrink-0 items-center gap-2.5" aria-label="VPSPilot documentation home">
+            <LogoMark size={26} />
             <Logotype className="text-[17px]" />
             <span className="rounded-md border border-ink/10 bg-ink/[0.04] px-1.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">Docs</span>
           </Link>
