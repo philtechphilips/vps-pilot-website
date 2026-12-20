@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
   // and hosts like Vercel are unaffected.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   cacheComponents: true,
+  // 90 keeps the dashboard screenshots on the landing page sharp.
+  images: { qualities: [75, 90] },
   partialPrefetching: true,
   turbopack: {
     rules: {

@@ -30,21 +30,3 @@ export function CopyButton({ value, className, label = "Copy to clipboard" }: { 
     </button>
   );
 }
-
-/** `$ command` pill with copy, as on nextjs.org. */
-export function CommandPill({ command, className }: { command: string; className?: string }) {
-  return (
-    <div
-      className={cn(
-        "inline-flex h-11 max-w-full items-center gap-3 rounded-lg border border-line-strong bg-bg-100 pr-1.5 pl-4 font-mono text-[13px] text-muted",
-        className,
-      )}
-    >
-      <span className="truncate">
-        <span className="select-none text-subtle">$ </span>
-        <span className="text-fg">{command}</span>
-      </span>
-      <CopyButton value={command} />
-    </div>
-  );
-}
