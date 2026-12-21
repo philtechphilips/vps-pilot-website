@@ -132,7 +132,7 @@ export function ServerMove() {
           ],
           [
             "Switch",
-            "The old server's apps stop. Each managed database is stopped, its volume copied whole and started on the new server. The apps start there (Docker apps from the image built ahead, others built at the same commit), and their files are copied over.",
+            "The old server's apps stop. Each managed database is stopped, its volume copied whole and started on the new server. The apps start there: Docker apps from the image copied ahead, on their files (copied first), others built from their copied code and given their files right after.",
             "Offline for a few minutes, while the data is copied.",
           ],
           [
