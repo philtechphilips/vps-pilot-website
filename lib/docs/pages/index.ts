@@ -3,7 +3,7 @@ import { Restore, S3Storage, DatabaseBackups } from "./backups";
 import { Architecture, Jobs, Security } from "./concepts";
 import { DataBrowser, DatabaseOverview, DatabaseUsers } from "./databases";
 import { Applications, Builds, Environment, GitHub, Lifecycle } from "./deployments";
-import { Domains, Logs, Monitoring, Notifications, Troubleshooting } from "./operations";
+import { Domains, Logs, Monitoring, Notifications, ServerMove, Troubleshooting } from "./operations";
 import { AgentCli, ApiAccess, ApplicationsApi, Configuration, DatabasesApi, DomainsApi, ServersApi } from "./reference";
 import { SecurityChecks } from "./security-checks";
 import { ConnectServer, FirstDeploy, FirstRun, Install, Introduction } from "./start";
@@ -30,6 +30,7 @@ export const pages: Record<string, ComponentType> = {
   "backups/restore": Restore,
   "backups/s3-storage": S3Storage,
   "operations/domains": Domains,
+  "operations/server-move": ServerMove,
   "operations/monitoring": Monitoring,
   "operations/security-checks": SecurityChecks,
   "operations/logs": Logs,

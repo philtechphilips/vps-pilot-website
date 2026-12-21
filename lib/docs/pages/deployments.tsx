@@ -230,6 +230,10 @@ export function Applications() {
         until you delete them. <strong>Cancel</strong>, or any failed step, puts the app back on the old server as it was. Do it at a quiet
         time: writes to a database after its copy is taken aren&apos;t moved.
       </P>
+      <P>
+        To move everything a server runs at once, with databases copied exactly (Redis included), see{" "}
+        <A href="/docs/operations/server-move">Moving a whole server</A>.
+      </P>
 
       <H2>Apps keep running</H2>
       <P>

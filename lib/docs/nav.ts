@@ -160,6 +160,12 @@ export const sections: DocSection[] = [
         keywords: "domain caddy tls https certificate lets encrypt dns redirect www",
       },
       {
+        slug: "operations/server-move",
+        title: "Moving a Whole Server",
+        description: "Move every app, database, file and domain to another server, with nothing to set up again by hand.",
+        keywords: "migrate migration move server vps provider transfer copy databases redis forward dns downtime",
+      },
+      {
         slug: "operations/monitoring",
         title: "Monitoring and Alerts",
         description: "Host metrics up to 90 days, app traffic, alert rules and incidents.",

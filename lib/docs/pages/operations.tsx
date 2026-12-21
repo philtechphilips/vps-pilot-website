@@ -111,6 +111,91 @@ www.app.example.com {
   );
 }
 
+export function ServerMove() {
+  return (
+    <>
+      <P>
+        <strong>Move Everything to Another Server</strong>, on a server&apos;s page, copies all that VPSPilot runs there to a server you pick:
+        every app with its files, workers, cron jobs and variables, every managed database with its exact data, logins and passwords
+        (PostgreSQL, MySQL, MariaDB and Redis alike), and every domain. Nothing needs setting up again on the new server, and apps keep their
+        database connection URLs: those name the database container (<C>vpdb-main</C>), which has the same name there.
+      </P>
+
+      <H2>What happens</H2>
+      <Table
+        head={["Phase", "What VPSPilot does", "Visitors"]}
+        rows={[
+          [
+            "Prepare",
+            "Docker apps are built (or their images pulled) on the new server at the commit that's live. The new server's proxy takes the domains too and fetches their certificates: the old server passes Let's Encrypt's checks on to it.",
+            "Served by the old server as usual.",
+          ],
+          [
+            "Switch",
+            "The old server's apps stop. Each managed database is stopped, its volume copied whole and started on the new server. The apps start there (Docker apps from the image built ahead, others built at the same commit), and their files are copied over.",
+            "Offline for a few minutes, while the data is copied.",
+          ],
+          [
+            "Forwarding",
+            "Apps, databases and domains now belong to the new server. The old server's proxy passes on anyone who still reaches it.",
+            "Served by the new server, whichever address their DNS gives.",
+          ],
+          [
+            "Finished",
+            "The old server stops forwarding and its stopped copies are removed. The databases' volumes stay there as a safety copy.",
+            "Served by the new server.",
+          ],
+        ]}
+      />
+      <P>
+        The only thing VPSPilot can&apos;t change is your DNS. Point your domains at the new server&apos;s address whenever suits you: the
+        move page lists each domain with where it points now. Once none point at the old server and nobody has reached it for a day (DNS
+        caches can hold the old address that long), the move finishes by itself. <strong>Finish now</strong> skips the wait. After that you
+        can shut the old server down.
+      </P>
+
+      <H2>Before you start</H2>
+      <Ul>
+        <li>Both servers need agent 1.1.11 or later, and the new one Docker (and systemd for systemd apps).</li>
+        <li>
+          The new server must accept connections on ports 80 and 443 from the internet: the old server forwards visitors there, and Let&apos;s
+          Encrypt&apos;s checks come through it. If no certificate arrives within 15 minutes, the move stops before anything changes.
+        </li>
+        <li>
+          PostgreSQL&apos;s data can only be copied between servers with the same kind of processor (x86-64 or ARM). Use a database backup and
+          restore across them.
+        </li>
+        <li>
+          The control plane&apos;s copy of each database and each app&apos;s files passes through it encrypted, up to{" "}
+          <C>MAX_MOVE_TRANSFER_MB</C> each (20 GB by default), and is deleted once it arrives.
+        </li>
+      </Ul>
+
+      <H2>Where visitors are forwarded</H2>
+      <P>
+        VPSPilot picks the new server&apos;s public address: its own public IPv4, or for servers behind NAT (most clouds) the address its
+        agent connects from. You can change it in the move dialog, e.g. to a private address when both servers share a network. The new
+        server trusts the old one&apos;s <C>X-Forwarded-For</C>, so apps and IP allowlists still see each visitor&apos;s own address.
+      </P>
+
+      <H2>If something fails</H2>
+      <P>
+        A failure while preparing changes nothing. A failure during the switch puts everything back: records point at the old server again,
+        its databases and apps start, and the copies on the new server are removed (a volume the new server already had is never touched).
+        A move can be canceled while it prepares; once the switch starts it finishes or goes back on its own.
+      </P>
+
+      <Callout type="note" title="What stays behind">
+        <p>
+          External databases stay where they are (make sure the new server may connect to them). Anything set up on the server outside
+          VPSPilot isn&apos;t copied, nor VPSPilot itself when the server hosts the control plane. Apps reached by the server&apos;s IP and
+          port rather than a domain need the new address.
+        </p>
+      </Callout>
+    </>
+  );
+}
+
 export function Monitoring() {
   return (
     <>

@@ -87,6 +87,7 @@ export function Configuration() {
         rows={[
           ["ARTIFACTS_DIR", "data/artifacts", "Where encrypted export and import files wait (a volume in the self-hosted install). Deleted after a day."],
           ["MAX_TRANSFER_MB", "1024", "Largest export or import file."],
+          ["MAX_MOVE_TRANSFER_MB", "20480", "Largest database or set of app files copied when moving a whole server."],
         ]}
       />
 
@@ -274,6 +275,15 @@ export function ServersApi() {
           ["POST", "/api/v1/servers/{id}/enrollments", "Issue a new enrollment token for a server that isn't enrolled yet."],
           ["POST", "/api/v1/servers/{id}/revoke", "Invalidate the agent credential immediately."],
           ["DELETE", "/api/v1/servers/{id}", "Delete a server record."],
+        ]}
+      />
+      <H3>Moving a whole server</H3>
+      <Endpoints
+        routes={[
+          ["GET", "/api/v1/servers/{id}/move", "What a move would take along, the servers it could go to (with what stops each), and the latest move."],
+          ["POST", "/api/v1/servers/{id}/move", <>Start moving everything to <C>target_server_id</C>; <C>forward_to</C> overrides the address visitors are forwarded to.</>],
+          ["POST", "/api/v1/servers/{id}/move/finish", "Stop forwarding now and remove the old server's copies."],
+          ["POST", "/api/v1/servers/{id}/move/cancel", "Cancel a move that's still preparing."],
         ]}
       />
       <H3>Create an enrollment</H3>
