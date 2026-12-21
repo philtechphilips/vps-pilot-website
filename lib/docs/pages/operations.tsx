@@ -127,7 +127,7 @@ export function ServerMove() {
         rows={[
           [
             "Prepare",
-            "Docker apps are built (or their images pulled) on the new server at the commit that's live. The new server's proxy takes the domains too and fetches their certificates: the old server passes Let's Encrypt's checks on to it.",
+            "The old server's git login is copied to the new one. Docker apps are built (or their images pulled) on the new server at the commit that's live. The new server's proxy takes the domains too and fetches their certificates: the old server passes Let's Encrypt's checks on to it.",
             "Served by the old server as usual.",
           ],
           [
@@ -156,7 +156,7 @@ export function ServerMove() {
 
       <H2>Before you start</H2>
       <Ul>
-        <li>Both servers need agent 1.1.11 or later, and the new one Docker (and systemd for systemd apps).</li>
+        <li>Both servers need agent 1.1.12 or later, and the new one Docker (and systemd for systemd apps).</li>
         <li>
           The new server must accept connections on ports 80 and 443 from the internet: the old server forwards visitors there, and Let&apos;s
           Encrypt&apos;s checks come through it. If no certificate arrives within 15 minutes, the move stops before anything changes.
@@ -170,6 +170,15 @@ export function ServerMove() {
           <C>MAX_MOVE_TRANSFER_MB</C> each (20 GB by default), and is deleted once it arrives.
         </li>
       </Ul>
+
+      <H2>Private repositories</H2>
+      <P>
+        Apps linked through the GitHub App get a fresh token on any server. For repositories the old server reached with its own git login,
+        the move copies that login first: root&apos;s credential settings (helpers such as <C>store</C>, <C>cache</C> or the GitHub CLI&apos;s),
+        <C>url.*.insteadOf</C> rewrites, <C>http.*.extraheader</C> tokens and saved logins (<C>~/.git-credentials</C>, plus the GitHub
+        CLI&apos;s <C>hosts.yml</C> and <C>~/.netrc</C> when the new server has none). Settings the new server already has stay, and helpers
+        that run other commands aren&apos;t copied. A login through the GitHub CLI also needs <C>gh</C> installed on the new server.
+      </P>
 
       <H2>Where visitors are forwarded</H2>
       <P>
