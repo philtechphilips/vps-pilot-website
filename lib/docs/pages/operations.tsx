@@ -127,7 +127,7 @@ export function ServerMove() {
         rows={[
           [
             "Prepare",
-            "Each Docker app's image is copied from the old server exactly as it runs there (built on the new server at the live commit instead when the two have different processors). The new server's proxy takes the domains too and fetches their certificates: the old server passes Let's Encrypt's checks on to it.",
+            "Each Docker app's image is copied from the old server exactly as it runs there. Other apps (and Docker apps moving to another processor) get their code at the live commit copied over, to be built on the new server. The new server's proxy takes the domains too and fetches their certificates: the old server passes Let's Encrypt's checks on to it.",
             "Served by the old server as usual.",
           ],
           [
@@ -156,7 +156,7 @@ export function ServerMove() {
 
       <H2>Before you start</H2>
       <Ul>
-        <li>Both servers need agent 1.1.13 or later, and the new one Docker (and systemd for systemd apps).</li>
+        <li>Both servers need agent 1.1.14 or later, and the new one Docker (and systemd for systemd apps).</li>
         <li>
           The new server must accept connections on ports 80 and 443 from the internet: the old server forwards visitors there, and Let&apos;s
           Encrypt&apos;s checks come through it. If no certificate arrives within 15 minutes, the move stops before anything changes.
@@ -173,13 +173,10 @@ export function ServerMove() {
 
       <H2>Private repositories</H2>
       <P>
-        Docker apps need no repository access on the new server: their images are copied. What is built there (systemd apps, and Docker apps
-        moving to a different processor) fetches its code like any deploy. Apps linked through the GitHub App get a fresh token on any server.
-        For repositories the old server reached with its own git login (over HTTPS: VPSPilot doesn&apos;t fetch over SSH), the move copies that
-        login first: root&apos;s credential settings (helpers such as <C>store</C>, <C>cache</C> or the GitHub CLI&apos;s),
-        <C>url.*.insteadOf</C> rewrites, <C>http.*.extraheader</C> tokens and saved logins (<C>~/.git-credentials</C>, plus the GitHub
-        CLI&apos;s <C>hosts.yml</C> and <C>~/.netrc</C> when the new server has none). Settings the new server already has stay, and helpers
-        that run other commands aren&apos;t copied. A login through the GitHub CLI also needs <C>gh</C> installed on the new server.
+        The new server never needs access to your repositories: Docker apps arrive as their images, and every other app&apos;s code comes
+        from the copy the old server&apos;s last deploy fetched, at the exact commit that&apos;s live. Only if that copy is gone does the new
+        server fetch the commit itself, through the GitHub App like any deploy; the move then says if the app isn&apos;t linked to it or the
+        app can&apos;t read the repository any more.
       </P>
 
       <H2>Where visitors are forwarded</H2>
